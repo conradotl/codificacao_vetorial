@@ -1,5 +1,6 @@
 """Kinematic data processing and vector coding."""
 
-from .io import parse_vicon
+from .io import *
+from .visualization import *
 
-__all__ = ["parse_vicon"]
+# __all__ = ["parse_vicon"]
