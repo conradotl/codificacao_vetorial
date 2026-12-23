@@ -8,11 +8,32 @@ version = "0.1.0"
 description = "Kinematic data processing and vector coding"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = []
+
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "plotly",
+]
 
 [project.optional-dependencies]
-dev = ["pytest", "numpy", "jupyter"]
-viz = ["plotly", "matplotlib"]
+dev = [
+    "pytest",
+    "jupyter",
+    "ipykernel",
+]
+
+viz = [
+    "matplotlib",
+]
+
+release = [
+    "build",
+    "twine",
+]
+
+[project.urls]
+Repository = "https://github.com/conradotl/codificacao_vetorial"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -59,3 +59,49 @@ def variability(coupling_angles):
 
     resultant = np.clip(np.hypot(c, s), 0, 1)
     return np.degrees(np.sqrt(2 * (1 - resultant)))
+
+# classificacao
+COORDINATION_PATTERNS = (
+    "proximal",
+    "in_phase",
+    "distal",
+    "anti_phase",
+)
+
+
+def classify_coordination(coupling_angles):
+    """Classifica padrões de coordenação em quatro categorias.
+
+    Adaptado da rotina vector2019.m, disponibilizada
+    pela Prof. Melissa Leandro Celestino.
+    Valores inválidos recebem -1.
+    """
+    angles = np.asarray(coupling_angles, dtype=float)
+    patterns = np.full(angles.shape, -1, dtype=int)
+
+    valid = np.isfinite(angles)
+    sectors = np.floor(
+        ((angles[valid] + 22.5) % 360) / 45
+    ).astype(int)
+
+    patterns[valid] = sectors % 4
+
+    return patterns
+
+def coordination_frequency(patterns):
+    """Retorna frequência percentual por ciclo e padrão."""
+    patterns = np.asarray(patterns)
+
+    counts = np.stack([
+        (patterns == i).sum(axis=1)
+        for i in range(4)
+    ], axis=1)
+
+    total = counts.sum(axis=1, keepdims=True)
+
+    return np.divide(
+        100 * counts,
+        total,
+        out=np.full(counts.shape, np.nan),
+        where=total > 0
+    )
